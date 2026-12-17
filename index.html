@@ -1,0 +1,232 @@
+<title>Amma's 60th scrapbook</title>
+<meta name="claude:search" content="A swipeable photo book of a handmade scrapbook made for a 60th birthday. Each page is a photographed scrapbook page; swipe, tap the side arrows or use the arrow keys to turn pages, tap a page to zoom. Dark warm backdrop with kraft-paper pages. Also called a digital photo album or flipbook.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@1,400;1,500&family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: full-height viewer. Slim header, one square page per screen in a snap scroller, thin progress rail and controls below. */
+:root {
+  --ground: #1d1814;
+  --ground-2: #2a231d;
+  --paper: #c79a63;
+  --ink: #f2e8da;
+  --ink-soft: #b9a998;
+  --accent: #e0b36a;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow: hidden;
+}
+.book { height: 100%; display: flex; flex-direction: column; gap: 10px; padding-block: 12px; min-height: 0; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+h1 { margin: 0; font: italic 500 clamp(1.15rem, 4.5vw, 1.6rem)/1.2 var(--display); text-wrap: balance; }
+.count { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stage { position: relative; flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.book3d { position: relative; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); perspective: 2400px; cursor: grab; }
+.book3d:active { cursor: grabbing; }
+.leaf { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 2px 4px 4px 2px; overflow: hidden; }
+.front { background: var(--ground-2); box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+.front img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.front::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0) 5%); }
+.shade, .cast { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: #000; }
+.shade { background: linear-gradient(90deg, rgba(0,0,0,.2), rgba(0,0,0,.65)); }
+.back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgba(255,235,200,.22), rgba(0,0,0,0) 60%),
+    repeating-linear-gradient(0deg, rgba(90,55,20,.05) 0 2px, rgba(0,0,0,0) 2px 5px),
+    var(--paper);
+}
+.back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(0,0,0,.3), rgba(0,0,0,0) 6%); }
+.leaf.hidden { visibility: hidden; }
+.nav {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(242,232,218,.25); background: rgba(29,24,20,.7); color: var(--ink);
+  font-size: 1.3rem; line-height: 1; cursor: pointer; display: grid; place-items: center;
+}
+.nav:hover { background: rgba(42,35,29,.9); }
+.nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav[disabled] { opacity: .25; cursor: default; }
+.prev { left: 4px; } .next { right: 4px; }
+@media (max-width: 640px) { .nav { display: none; } }
+.rail { height: 3px; background: var(--ground-2); border-radius: 2px; overflow: hidden; }
+.rail i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.hint { text-align: center; font-size: .75rem; color: var(--ink-soft); letter-spacing: .04em; margin: 0; }
+.zoom {
+  position: fixed; inset: 0; z-index: 20; background: rgba(15,12,10,.96);
+  overflow: auto; -webkit-overflow-scrolling: touch;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+}
+.zoom[hidden] { display: none; }
+.zoom img { display: block; width: 230%; max-width: none; height: auto; cursor: zoom-out; }
+.zoom .close {
+  position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,232,218,.3);
+  background: rgba(29,24,20,.85); color: var(--ink); font-size: 1.2rem; cursor: pointer; z-index: 21;
+}
+@media (min-width: 900px) { .zoom img { width: 160%; } }
+@media (prefers-reduced-motion: reduce) { .rail i { transition: none; } }
+</style>
+
+<main class="book">
+  <header>
+    <h1>Amma's 60th</h1>
+    <span class="count" id="count" aria-live="polite">1 / 1</span>
+  </header>
+  <div class="stage">
+    <div class="book3d" id="book" role="group" aria-label="Scrapbook pages"></div>
+    <button class="nav prev" id="prev" aria-label="Previous page">&#8249;</button>
+    <button class="nav next" id="next" aria-label="Next page">&#8250;</button>
+  </div>
+  <div class="rail" aria-hidden="true"><i id="bar"></i></div>
+  <p class="hint">Swipe or drag to turn the page &middot; tap a page to zoom</p>
+</main>
+
+<div class="zoom" id="zoom" hidden>
+  <button class="close" id="zclose" aria-label="Close zoom">&#10005;</button>
+  <img id="zimg" alt="">
+</div>
+
+<script>
+(function () {
+  var N = 15;
+  var book = document.getElementById('book');
+  var count = document.getElementById('count');
+  var bar = document.getElementById('bar');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var zoom = document.getElementById('zoom');
+  var zimg = document.getElementById('zimg');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function src(i) { return 'img/p' + pad(i + 1) + '.jpg'; }
+
+  var leaves = [], shades = [], casts = [], imgs = [];
+  for (var i = 0; i < N; i++) {
+    var l = document.createElement('div'); l.className = 'leaf';
+    var f = document.createElement('div'); f.className = 'face front';
+    var im = document.createElement('img'); im.alt = 'Scrapbook page ' + (i + 1) + ' of ' + N; im.draggable = false;
+    var ca = document.createElement('div'); ca.className = 'cast';
+    var sh = document.createElement('div'); sh.className = 'shade';
+    f.appendChild(im); f.appendChild(ca); f.appendChild(sh);
+    var bk = document.createElement('div'); bk.className = 'face back';
+    var bs = document.createElement('div'); bs.className = 'shade'; bk.appendChild(bs);
+    l.appendChild(f); l.appendChild(bk); book.appendChild(l);
+    leaves.push(l); shades.push([sh, bs]); casts.push(ca); imgs.push(im);
+  }
+
+  var cur = 0, busy = false;
+  function ensure() { for (var i = cur; i < Math.min(N, cur + 4); i++) if (!imgs[i].getAttribute('src')) imgs[i].src = src(i); }
+
+  function render(i, ang) {
+    var t = -ang / 180;
+    var s = Math.sin(Math.PI * t);
+    leaves[i].style.transform = 'rotateY(' + ang + 'deg)';
+    shades[i][0].style.opacity = 0.5 * s * (t < 0.5 ? 1 : 0);
+    shades[i][1].style.opacity = 0.5 * s * (t >= 0.5 ? 1 : 0);
+    if (i + 1 < N) casts[i + 1].style.opacity = 0.45 * s * (1 - t);
+  }
+  function settle() {
+    for (var i = 0; i < N; i++) {
+      var flipped = i < cur;
+      leaves[i].classList.toggle('hidden', flipped);
+      leaves[i].style.zIndex = N - i;
+      render(i, flipped ? -180 : 0);
+      casts[i].style.opacity = 0;
+    }
+    count.textContent = (cur + 1) + ' / ' + N;
+    bar.style.width = ((cur + 1) / N * 100) + '%';
+    prev.disabled = cur === 0; next.disabled = cur === N - 1;
+    ensure();
+  }
+  function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function tween(i, from, to, ms, done) {
+    leaves[i].style.zIndex = N + 2; leaves[i].classList.remove('hidden');
+    if (reduce) { render(i, to); done(); return; }
+    var t0 = performance.now();
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / ms);
+      render(i, from + (to - from) * ease(k));
+      if (k < 1) requestAnimationFrame(step); else done();
+    })(t0);
+  }
+  function turnForward() {
+    if (busy || cur >= N - 1) return; busy = true;
+    var i = cur; ensure();
+    tween(i, angle(i), -180, 900 * Math.abs((-180 - angle(i)) / 180) + 250, function () { cur = i + 1; settle(); busy = false; });
+  }
+  function turnBack() {
+    if (busy || cur <= 0) return; busy = true;
+    var i = cur - 1;
+    tween(i, angle(i), 0, 900 * Math.abs(angle(i) / 180) + 250, function () { cur = i; settle(); busy = false; });
+  }
+  var ang = {};
+  function angle(i) { return ang[i] !== undefined ? ang[i] : (i < cur ? -180 : 0); }
+
+  // drag to turn
+  var sx = 0, sy = 0, dragging = false, moved = false, active = -1, dir = 0, t0 = 0, pid = null;
+  book.addEventListener('pointerdown', function (e) {
+    if (busy || e.button > 0) return;
+    sx = e.clientX; sy = e.clientY; moved = false; dragging = true; active = -1; dir = 0; t0 = performance.now(); pid = e.pointerId;
+    try { book.setPointerCapture(pid); } catch (x) {}
+  });
+  book.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - sx, W = book.clientWidth;
+    if (!moved && Math.abs(dx) < 6) return;
+    if (!moved && Math.abs(e.clientY - sy) > Math.abs(dx) * 1.5) { dragging = false; return; }
+    moved = true;
+    if (active < 0) {
+      if (dx < 0 && cur < N - 1) { active = cur; dir = 1; ensure(); }
+      else if (dx > 0 && cur > 0) { active = cur - 1; dir = -1; }
+      else return;
+      leaves[active].style.zIndex = N + 2; leaves[active].classList.remove('hidden');
+    }
+    var p = Math.max(0, Math.min(1, Math.abs(dx) / (W * 0.85)));
+    var a = dir === 1 ? -180 * p : -180 * (1 - p);
+    ang[active] = a; render(active, a);
+  });
+  function end(e) {
+    if (!dragging) return; dragging = false;
+    try { book.releasePointerCapture(pid); } catch (x) {}
+    if (!moved) { openZoom(src(cur), imgs[cur].alt); return; }
+    if (active < 0) return;
+    var i = active, a = ang[i], vel = (e.clientX - sx) / Math.max(1, performance.now() - t0);
+    delete ang[i]; busy = true;
+    var forward = dir === 1 ? (-a / 180 > 0.25 || vel < -0.4) : !((1 + a / 180) > 0.25 || vel > 0.4);
+    var target = forward ? -180 : 0;
+    // forward: leaf ends flipped; back: leaf ends unflipped
+    var done = function () { cur = forward ? i + 1 : i; settle(); busy = false; };
+    tween(i, a, target, 700 * Math.abs(target - a) / 180 + 200, done);
+  }
+  book.addEventListener('pointerup', end);
+  book.addEventListener('pointercancel', end);
+
+  prev.addEventListener('click', turnBack);
+  next.addEventListener('click', turnForward);
+  document.addEventListener('keydown', function (e) {
+    if (!zoom.hidden) { if (e.key === 'Escape') closeZoom(); return; }
+    if (e.key === 'ArrowRight' || e.key === ' ') { turnForward(); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { turnBack(); e.preventDefault(); }
+  });
+
+  function openZoom(s, alt) {
+    zimg.src = s; zimg.alt = alt; zoom.hidden = false; zoom.scrollTop = 0;
+    zoom.scrollLeft = (zoom.scrollWidth - zoom.clientWidth) / 2;
+    document.getElementById('zclose').focus();
+  }
+  function closeZoom() { zoom.hidden = true; zimg.removeAttribute('src'); }
+  document.getElementById('zclose').addEventListener('click', closeZoom);
+  zimg.addEventListener('click', closeZoom);
+  settle();
+})();
+</script>
