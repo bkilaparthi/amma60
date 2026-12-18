@@ -1,6 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d1814">
 <title>Amma's 60th Birthday Greeting</title>
-<meta name="claude:search" content="A swipeable photo book of a handmade scrapbook made for a 60th birthday. Each page is a photographed scrapbook page; swipe, tap the side arrows or use the arrow keys to turn pages, tap a page to zoom. Dark warm backdrop with kraft-paper pages. Also called a digital photo album or flipbook.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@1,400;1,500&family=Inter:wght@400;500&display=swap">
 <style>
 /* Layout: full-height viewer. Slim header, one square page per screen in a snap scroller, thin progress rail and controls below. */
@@ -15,7 +19,11 @@
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: dark;
 }
-html, body { height: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; overscroll-behavior: none; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+body { height: 100%; margin: 0; font-size: 14px; overscroll-behavior: none; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
 body {
   background: var(--ground);
   color: var(--ink);
@@ -26,10 +34,10 @@ body {
 }
 .book { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; gap: 10px; padding-block: 12px; min-height: 0; }
 header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-h1 { margin: 0; font: italic 500 clamp(1.6rem, 7.6vw, 2.2rem)/1.2 var(--display); text-wrap: balance; }
+h1 { margin: 0; font: italic 500 clamp(1.3rem, 6vw, 1.75rem)/1.2 var(--display); text-wrap: balance; }
 .count { font-size: 1.15rem; letter-spacing: 0.08em; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.stage { position: relative; flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.book3d { position: relative; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); perspective: 2400px; cursor: grab; }
+.stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.book3d { position: relative; width: min(92vw, 55vh); height: min(92vw, 55vh); -webkit-perspective: 2400px; perspective: 2400px; cursor: grab; }
 .book3d:active { cursor: grabbing; }
 .leaf { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
 .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 2px 4px 4px 2px; overflow: hidden; }
@@ -47,9 +55,9 @@ h1 { margin: 0; font: italic 500 clamp(1.6rem, 7.6vw, 2.2rem)/1.2 var(--display)
 }
 .back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(0,0,0,.3), rgba(0,0,0,0) 6%); }
 .leaf.hidden { visibility: hidden; }
-.controls { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; gap: 10px; }
+.controls { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; gap: 10px; }
 .nav {
-  width: 64px; height: 64px; border-radius: 50%; padding: 0;
+  width: 56px; height: 56px; border-radius: 50%; padding: 0;
   border: 2px solid rgba(242,232,218,.45); background: rgba(242,232,218,.1); color: var(--ink);
   font-size: 2.8rem; line-height: 1; cursor: pointer; display: grid; place-items: center;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
@@ -59,7 +67,7 @@ h1 { margin: 0; font: italic 500 clamp(1.6rem, 7.6vw, 2.2rem)/1.2 var(--display)
 .nav[disabled] { opacity: .25; }
 .rail { height: 5px; background: var(--ground-2); border-radius: 2px; overflow: hidden; }
 .rail i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
-.hint { text-align: center; font-size: 1.3rem; line-height: 1.35; color: var(--ink); letter-spacing: 0; margin: 0; min-height: 5.4em; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.hint { text-align: center; font-size: 1.12rem; line-height: 1.35; color: var(--ink); letter-spacing: 0; margin: 0; min-height: 4.6em; display: block; align-self: center; }
 .zoom {
   position: fixed; inset: 0; z-index: 20; background: #0f0c0a;
   overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
@@ -96,11 +104,14 @@ h1 { margin: 0; font: italic 500 clamp(1.6rem, 7.6vw, 2.2rem)/1.2 var(--display)
 .knob svg { position: absolute; inset: 6%; width: 88%; height: 88%; opacity: 0; transition: opacity .6s ease, transform 1.5s cubic-bezier(.45,.05,.25,1); filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); pointer-events: none; }
 .knob.on svg { opacity: 1; }
 .hint b { color: var(--accent); font-weight: 600; }
-.hint button { all: unset; display: inline-block; cursor: pointer; font-size: 1.25rem; font-weight: 500; color: var(--ink); border: 2px solid rgba(242,232,218,.55); border-radius: 999px; padding: 14px 32px; min-height: 24px; -webkit-tap-highlight-color: transparent; }
+.hint button { all: unset; display: inline-block; margin-top: 8px; cursor: pointer; font-size: 1.1rem; font-weight: 500; color: var(--ink); border: 2px solid rgba(242,232,218,.55); border-radius: 999px; padding: 12px 26px; min-height: 24px; -webkit-tap-highlight-color: transparent; }
 .hint button:active { background: rgba(242,232,218,.25); }
 .hint button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .hit.pulse::after { animation: none; opacity: .6; } .knob svg { transition: none; } }
 </style>
+</head>
+<body>
+
 
 <main class="book">
   <header>
@@ -380,13 +391,13 @@ h1 { margin: 0; font: italic 500 clamp(1.6rem, 7.6vw, 2.2rem)/1.2 var(--display)
     if (cur === PULL_PAGE) {
       if (pullS >= S_MAX - 0.01) h = 'That was the last photo.<button type="button" id="replay">&#8634; Replay</button>';
       else if (pullS > 0.05) h = 'Keep pulling the tab down.';
-      else h = '<b>Pull the red tab down</b> to flip the photos.';
+      else h = '<b>Pull the red tab down</b><br>to flip the photos.';
     } else if (cur === HEART_PAGE) {
-      if (st < 0) h = '<b>Tap the red heart</b> to spin the cards.';
-      else if (st < 8) h = 'Card ' + (st + 1) + ' of 9<br>Tap the heart for the next card.';
-      else h = 'Card 9 of 9<br>Tap the heart to start over.';
+      if (st < 0) h = '<b>Tap the red heart</b><br>to spin the cards.';
+      else if (st < 8) h = 'Card ' + (st + 1) + ' of 9<br>Tap the heart for the next.';
+      else h = 'Card 9 of 9<br>Tap the heart to restart.';
     } else {
-      h = 'Swipe the page to turn it<br>Tap a photo to zoom in';
+      h = 'Swipe to turn the page<br>Tap a photo to zoom';
     }
     if (hint.getAttribute('data-h') !== h) {
       hint.setAttribute('data-h', h); hint.innerHTML = h;
@@ -545,6 +556,19 @@ h1 { margin: 0; font: italic 500 clamp(1.6rem, 7.6vw, 2.2rem)/1.2 var(--display)
   zoom.addEventListener('pointerup', zUp);
   zoom.addEventListener('pointercancel', function (e) { delete ptrs[e.pointerId]; g = null; if (pcount() > 0) startGesture(); });
   window.addEventListener('resize', function () { if (!zoom.hidden) zFit(); });
+  // Size the square book from the available space (works on every browser, no newer CSS needed).
+  var stageEl = book.parentNode;
+  function sizeBook() {
+    var s = Math.floor(Math.min(stageEl.clientWidth, stageEl.clientHeight));
+    if (s > 0) { book.style.width = s + 'px'; book.style.height = s + 'px'; }
+  }
+  sizeBook();
+  window.addEventListener('resize', sizeBook);
+  window.addEventListener('orientationchange', function () { setTimeout(sizeBook, 250); });
+  if (window.ResizeObserver) new ResizeObserver(sizeBook).observe(stageEl);
   settle();
 })();
 </script>
+
+</body>
+</html>
